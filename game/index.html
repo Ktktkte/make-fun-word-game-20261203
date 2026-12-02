@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>WORD WEAVE — key-letter word-path game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <!-- Start screen -->
+  <section id="screen-start" class="screen">
+    <h1 class="title">WORD WEAVE</h1>
+    <p class="tagline">Weave words through the letter grid — but every word must hold the key letter.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <p>Click or tap neighbouring letters (including diagonals, each letter once per word) to spell a word of 3 or more letters, then press <b>Submit</b> or <b>Enter</b> to bank it.</p>
+      <p><b>The twist:</b> every round has a <span class="key-word">KEY LETTER</span>. Every word you submit must contain it — a word without the key letter is rejected.</p>
+      <p>One letter each round is <span class="gold-word">GOLDEN</span> and worth double points. Chain valid words in a row to grow your <b>COMBO</b> multiplier (x1, x2, x3…). A bad word resets the combo to x1.</p>
+      <p>Three rounds, 90 seconds each. Longer words score more. Find as many words as you can before the clock runs out!</p>
+    </div>
+    <button id="btn-start" class="big-btn">Start weaving</button>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen hidden">
+    <div class="hud">
+      <div class="hud-item"><span class="hud-label">Round</span><span id="hud-round" class="hud-value">1 / 3</span></div>
+      <div class="hud-item"><span class="hud-label">Time</span><span id="hud-time" class="hud-value">90</span></div>
+      <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">Combo</span><span id="hud-combo" class="hud-value">x1</span></div>
+    </div>
+    <div id="key-banner" class="key-banner">KEY LETTER: <span id="key-letter">R</span></div>
+    <div id="current-word" class="current-word">&nbsp;</div>
+    <div id="grid" class="grid" role="grid" aria-label="Letter grid"></div>
+    <div class="actions">
+      <button id="btn-submit" class="btn">Submit</button>
+      <button id="btn-clear" class="btn">Clear</button>
+    </div>
+    <div id="feedback" class="feedback">&nbsp;</div>
+    <div class="found-wrap">
+      <span class="found-label">Words found this round:</span>
+      <span id="found-words" class="found-words">—</span>
+    </div>
+  </section>
+
+  <!-- Round end screen -->
+  <section id="screen-round" class="screen hidden">
+    <h1 class="title small">Round <span id="round-num">1</span> over!</h1>
+    <p class="big-score">Round score: <span id="round-score">0</span></p>
+    <p>Words found: <span id="round-words">—</span></p>
+    <p>Best word: <span id="round-best">—</span></p>
+    <button id="btn-next-round" class="big-btn">Next round</button>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen hidden">
+    <h1 class="title">WORD WEAVE</h1>
+    <p class="big-score">Final score: <span id="final-score">0</span></p>
+    <p>Best word: <span id="final-best">—</span></p>
+    <p>Total words found: <span id="final-count">0</span></p>
+    <div class="found-list">
+      <h2>All words</h2>
+      <p id="final-words">—</p>
+    </div>
+    <button id="btn-again" class="big-btn">Play Again</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
